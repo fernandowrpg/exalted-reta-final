@@ -542,6 +542,11 @@
 	letter-spacing: 0.04em;
 }
 
+/* O núcleo pinta o título com --color-light-1, que no tema claro vira quase preto. */
+.application.reta-final.rf-janela > .window-header .window-title {
+	color: var(--rf-osso);
+}
+
 .application.reta-final.rf-janela > .window-header .window-icon {
 	color: var(--rf-brasa);
 }
@@ -643,21 +648,21 @@
 	text-transform: uppercase;
 }
 
-.reta-final.rf-janela .rf-cabeca .rf-estado-ativo {
+.reta-final.rf-janela .rf-estado-ativo {
 	color: var(--rf-sangue-texto);
 }
 
-.reta-final.rf-janela .rf-cabeca .rf-estado-concluido,
-.reta-final.rf-janela .rf-cabeca .rf-estado-sucesso {
+.reta-final.rf-janela .rf-estado-concluido,
+.reta-final.rf-janela .rf-estado-sucesso {
 	color: var(--rf-verde-escuro);
 }
 
-.reta-final.rf-janela .rf-cabeca .rf-estado-falhou,
-.reta-final.rf-janela .rf-cabeca .rf-estado-falha {
+.reta-final.rf-janela .rf-estado-falhou,
+.reta-final.rf-janela .rf-estado-falha {
 	color: var(--rf-sangue-texto);
 }
 
-.reta-final.rf-janela .rf-cabeca .rf-estado-pendente {
+.reta-final.rf-janela .rf-estado-pendente {
 	color: var(--rf-tinta-suave);
 }
 
@@ -1498,7 +1503,7 @@
 	cursor: pointer;
 }
 
-.reta-final .rf-icone-botao {
+.reta-final button.rf-icone-botao {
 	flex: 0 0 auto;
 	display: inline-grid;
 	place-items: center;
