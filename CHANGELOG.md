@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- O título das janelas de desafio e de etapa aparece de novo. O tema claro do núcleo o deixava quase preto.
+- Os botões de rolar crescem com o texto e não cortam mais o nome da rolagem.
+- A barra de progresso da etapa mostra o rótulo inteiro, com texto escuro sobre o papel.
+- O estado "Pendente" das etapas tem contraste AA.
+- Os botões de ícone dos painéis têm de fato 26×26 px.
+
 ## 0.1.1
 
 - Acessibilidade e legibilidade pela WCAG 2.2 (nível AA):
