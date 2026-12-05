@@ -17,7 +17,7 @@ export function registrarDados() {
 			font: "IM Fell English SC",
 			fontScale: { d10: 1.1 }
 		}, "default");
-		const labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", `modules/${MODULO}/assets/dados/d10-dez.svg`];
+		const labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", `modules/${MODULO}/assets/dados/d10-dez.png`];
 		dice3d.addDicePreset({ type: "d10", labels, system: MODULO, colorset: "reta-final-kult", font: "IM Fell English SC" });
 	});
 }
