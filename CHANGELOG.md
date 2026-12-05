@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Cada desafio pode dizer quando o Círculo **perde** (`perdeQuando`), ao lado de quando vence.
+- Cada etapa mostra o que conta como **sucesso** e como **falha** (`sucesso`, `falha`), na lista do desafio e na janela da etapa.
+- **Regras da cena** à vista dos jogadores, resumidas e com a página do livro: influência social, gambits, Defend Other, combate, anima, qualidades sociais e imaterial. O desafio e a etapa escolhem as regras em `regras`, e aceitam regras próprias da cena (`{ titulo, texto }`).
+- Toda etapa com rolagem social mostra sozinha as regras de influência social. A janela da etapa abre as regras dela e deixa as outras regras da cena à mão, fechadas.
+
 ## 0.1.3
 
 - Dados do Dice So Nice no tema Kult: sistema "Reta Final (Kult)" e conjunto de cores com d10 preto, aresta e filete cor de sangue e números em osso na fonte IM Fell English SC. Fica como padrão para quem não escolheu outro dado nas configurações do Dice So Nice.

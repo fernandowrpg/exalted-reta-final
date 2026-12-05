@@ -1109,6 +1109,109 @@
 	background: rgba(0, 0, 0, 0.04);
 }
 
+/* Perde quando, sucesso e falha */
+.reta-final .rf-perde {
+	border-left-color: var(--rf-tinta);
+	background: rgba(29, 23, 20, 0.07);
+}
+
+.reta-final .rf-criterio {
+	margin: 0.2rem 0 0;
+	font-size: 0.92rem;
+	line-height: 1.35;
+	color: var(--rf-tinta);
+}
+
+.reta-final .rf-criterio b {
+	font-family: var(--rf-fonte-rotulo);
+	font-weight: 500;
+	font-size: 0.78rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.reta-final .rf-criterio-sucesso b,
+.reta-final .rf-criterio-bloco.rf-criterio-sucesso h2 {
+	color: var(--rf-verde-escuro);
+}
+
+.reta-final .rf-criterio-falha b,
+.reta-final .rf-criterio-bloco.rf-criterio-falha h2 {
+	color: var(--rf-sangue-texto);
+}
+
+.reta-final .rf-criterios {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 0.5rem;
+	margin: 0.6rem 0;
+}
+
+.reta-final .rf-criterio-bloco {
+	padding: 0.4rem 0.7rem;
+	border-left: 3px solid var(--rf-verde-escuro);
+	background: rgba(63, 90, 31, 0.08);
+}
+
+.reta-final .rf-criterio-bloco.rf-criterio-falha {
+	border-left-color: var(--rf-sangue);
+	background: rgba(163, 40, 26, 0.07);
+}
+
+.reta-final .rf-criterio-bloco h2 {
+	margin: 0 0 0.2rem;
+}
+
+/* Regras da cena */
+.reta-final .rf-regras {
+	margin: 0.8rem 0;
+}
+
+.reta-final .rf-regra {
+	margin: 0.3rem 0;
+	border: 1px solid rgba(74, 63, 55, 0.35);
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.reta-final .rf-regra summary {
+	display: flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	min-height: 26px;
+	padding: 0.3rem 0.6rem;
+	cursor: pointer;
+	font-family: var(--rf-fonte-titulo);
+	font-size: 1.1rem;
+	color: var(--rf-sangue-escuro);
+}
+
+.reta-final .rf-regra summary:focus-visible {
+	outline: 2px solid var(--rf-foco);
+	outline-offset: 2px;
+}
+
+.reta-final .rf-regra[open] summary {
+	border-bottom: 1px dotted rgba(74, 63, 55, 0.4);
+}
+
+.reta-final .rf-regra-fonte {
+	margin-left: auto;
+	font-family: var(--rf-fonte-rotulo);
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	color: var(--rf-tinta-suave);
+}
+
+.reta-final .rf-regra-corpo {
+	padding: 0.45rem 0.7rem 0.3rem;
+	font-size: 0.95rem;
+	color: var(--rf-tinta);
+}
+
+.reta-final .rf-regra-corpo li {
+	margin-bottom: 0.15rem;
+}
+
 /* Rolagens da etapa */
 .reta-final .rf-quem {
 	display: flex;

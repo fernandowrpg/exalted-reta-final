@@ -1,6 +1,6 @@
 {
 	"name": "exalted-reta-final",
-	"version": "0.1.3",
+	"version": "0.2.0",
 	"private": true,
 	"description": "Exalted: Reta Final: painel do Círculo, desafios de cena com rolagens do sistema e tema Kult (Foundry VTT, Exalted Essence).",
 	"type": "module",

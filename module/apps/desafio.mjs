@@ -6,8 +6,12 @@ import { pedirAoMestre, avisar } from "../socket.mjs";
 import { enriquecer, esc } from "../texto.mjs";
 import { EtapaApp } from "./etapa.mjs";
 import { EditorDesafioApp } from "./editor.mjs";
+import { prepararRegras, regrasDoDesafio } from "../regras.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
+
+/* Sucesso e falha da etapa numa linha, sem HTML, para o cartão da lista. */
+const textoCurto = (html) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 /* A janela de um desafio: objetivo, contadores, etapas, perigos e níveis de vitória. */
 export class DesafioApp extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -87,6 +91,8 @@ export class DesafioApp extends HandlebarsApplicationMixin(ApplicationV2) {
 			estados: Object.entries(ESTADOS_DESAFIO).map(([chave, e]) => ({ chave, ...e, atual: chave === d.estado })),
 			resumo: await enriquecer(d.resumo),
 			venceQuando: await enriquecer(d.venceQuando),
+			perdeQuando: await enriquecer(d.perdeQuando),
+			regras: await prepararRegras(regrasDoDesafio(d)),
 			notas: gm ? await enriquecer(d.notas) : "",
 			contadores: d.contadores.map((c) => ({
 				...c,
@@ -99,6 +105,8 @@ export class DesafioApp extends HandlebarsApplicationMixin(ApplicationV2) {
 			})),
 			etapas: d.etapas.map((e, i) => ({
 				...e,
+				sucesso: textoCurto(e.sucesso),
+				falha: textoCurto(e.falha),
 				n: i + 1,
 				estadoInfo: ESTADOS_ETAPA[e.estado],
 				rolagens: e.rolagens.map((r) => ({ rotulo: r.rotulo, descricao: descreverRolagem(r) })),

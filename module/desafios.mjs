@@ -1,12 +1,14 @@
 import { MODULO, opcao } from "./config.mjs";
 import { esc } from "./texto.mjs";
+import { normalizarRegras } from "./regras.mjs";
 
 /*
  * Desafio de cena:
- * { id, titulo, local, icone, resumo, venceQuando, estado, visivel, participantes[], perigos[{nome, nota}],
+ * { id, titulo, local, icone, resumo, venceQuando, perdeQuando, estado, visivel, participantes[], perigos[{nome, nota}],
  *   contadores[{id, nome, valor, min, max, marcos[{valor, texto}]}],
- *   etapas[{id, titulo, texto, estado, progresso, alvo, rolagens[], historico[]}],
- *   niveis[{id, nome, condicao}], resultado, notas }
+ *   etapas[{id, titulo, texto, sucesso, falha, regras[], estado, progresso, alvo, rolagens[], historico[]}],
+ *   niveis[{id, nome, condicao}], regras[], resultado, notas }
+ * Regras: ids do catálogo de regras.mjs ou { titulo, texto, icone }.
  * Rolagem de etapa:
  * { id, rotulo, tipo: ability|social|pool, atributo, habilidade, pool, dificuldade, resolve,
  *   acumula: ""|sucessos|extras|acertos, conclui, faixas[{min, max, texto}],
@@ -96,6 +98,9 @@ export function normalizarDesafio(d = {}) {
 		id: texto(e?.id) || id(),
 		titulo: texto(e?.titulo) || "Etapa",
 		texto: texto(e?.texto),
+		sucesso: texto(e?.sucesso),
+		falha: texto(e?.falha),
+		regras: normalizarRegras(e?.regras),
 		estado: umDe(e?.estado, Object.keys(ESTADOS_ETAPA), "pendente"),
 		progresso: inteiro(e?.progresso, 0),
 		alvo: opcional(e?.alvo),
@@ -110,6 +115,7 @@ export function normalizarDesafio(d = {}) {
 		icone: texto(d.icone) || "fa-solid fa-scroll",
 		resumo: texto(d.resumo),
 		venceQuando: texto(d.venceQuando),
+		perdeQuando: texto(d.perdeQuando),
 		estado: umDe(d.estado, Object.keys(ESTADOS_DESAFIO), "pendente"),
 		visivel: d.visivel !== false,
 		participantes: lista(d.participantes).map(texto).filter(Boolean),
@@ -119,6 +125,7 @@ export function normalizarDesafio(d = {}) {
 		contadores,
 		etapas,
 		niveis,
+		regras: normalizarRegras(d.regras),
 		resultado: niveis.some((n) => n.id === d.resultado) ? d.resultado : null,
 		notas: texto(d.notas)
 	};

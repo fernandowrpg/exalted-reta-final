@@ -20,9 +20,10 @@ Pelo menu de contexto do diretório de atores, o mestre põe qualquer ficha numa
 
 O painel **Reta Final** lista os desafios. Cada desafio abre na **sua própria janela**:
 
-- o que está em jogo e quando o Círculo vence;
+- o que está em jogo, quando o Círculo vence e quando perde;
 - **contadores** (Alarme, Atenção, Domínio…) com marcos que avisam no chat quando são alcançados;
-- as **etapas**, e cada etapa abre na **sua própria janela**, com a explicação completa, as rolagens, a tabela de faixas de sucesso e o histórico;
+- as **etapas**, cada uma com o que conta como **sucesso** e como **falha**. Cada etapa abre na **sua própria janela**, com a explicação completa, as rolagens, a tabela de faixas de sucesso e o histórico;
+- as **regras da cena**, resumidas e com a página do livro, à vista dos jogadores: influência social, gambits, Defend Other, combate, anima, qualidades sociais e imaterial, além de regras próprias da cena. Uma etapa com rolagem social mostra as regras de influência social sozinha;
 - os **perigos** e participantes, ligados às fichas do mundo pelo nome (os inimigos importados do Essence Antagonist Forge entram assim), com vida, defesas e as pools para rolar direto dali. Um nome que não existe no mundo aparece marcado para o mestre;
 - os **níveis de vitória**, e o mestre marca o resultado.
 
@@ -53,6 +54,8 @@ Os desafios ficam no mundo (configuração `desafios`). O mestre cria, edita em 
 	"icone": "fa-solid fa-church",
 	"resumo": "<p>O relicário da Trombeta.</p>",
 	"venceQuando": "<p>Lie está com a Trombeta na mão, de pé.</p>",
+	"perdeQuando": "<p>O Arauto leva a Trombeta.</p>",
+	"regras": ["gambits", "imaterial", { "titulo": "O relicário", "texto": "<p>Tocar o relicário materializa o Arauto.</p>" }],
 	"estado": "ativo",               // pendente | ativo | concluido | falhou
 	"visivel": true,                 // os jogadores veem
 	"participantes": ["Lie"],        // nomes de atores do mundo
@@ -65,6 +68,9 @@ Os desafios ficam no mundo (configuração `desafios`). O mestre cria, edita em 
 		{
 			"titulo": "Abrir o relicário",
 			"texto": "<p>O anel abre sem teste. Sem anel, Force dif. 5.</p>",
+			"sucesso": "<p>O relicário abre.</p>",
+			"falha": "<p>Não abre, e o Alarme sobe.</p>",
+			"regras": ["anima"],         // além das do desafio; rolagem social já traz "influencia-social"
 			"alvo": null,                // progresso que conclui a etapa (opcional)
 			"rolagens": [
 				{
@@ -89,6 +95,8 @@ Os desafios ficam no mundo (configuração `desafios`). O mestre cria, edita em 
 ```
 
 Os textos aceitam HTML ou texto simples, e links `@UUID[...]` do Foundry.
+
+Regras do catálogo (`regras`): `influencia-social`, `gambits`, `defender-outro`, `combate`, `anima`, `qualidades-sociais` e `imaterial`. Uma regra própria da cena é `{ "titulo", "texto", "icone" }`.
 
 ## Configurações
 

@@ -26,6 +26,13 @@
 
 	{{#if texto}}<section class="rf-texto rf-explicacao">{{{texto}}}</section>{{/if}}
 
+	{{#if temCriterios}}
+	<section class="rf-criterios" aria-label="O que conta nesta etapa">
+		{{#if sucesso}}<div class="rf-criterio-bloco rf-criterio-sucesso"><h2><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sucesso</h2><div class="rf-texto">{{{sucesso}}}</div></div>{{/if}}
+		{{#if falha}}<div class="rf-criterio-bloco rf-criterio-falha"><h2><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Falha</h2><div class="rf-texto">{{{falha}}}</div></div>{{/if}}
+	</section>
+	{{/if}}
+
 	{{#if rolagens.length}}
 	<section class="rf-rolagens">
 		<h2><i class="fa-solid fa-dice-d10" aria-hidden="true"></i> Rolagens</h2>
@@ -63,6 +70,9 @@
 		<p class="rf-dica">O botão abre o rolador do sistema com tudo escolhido. Ajuste Excellency, stunt e Charms nele; os sucessos voltam para esta etapa.</p>
 	</section>
 	{{/if}}
+
+	{{> "modules/exalted-reta-final/templates/regras.hbs" regras=regras aberto=true titulo="Regras desta etapa"}}
+	{{> "modules/exalted-reta-final/templates/regras.hbs" regras=regrasCena aberto=false titulo="Outras regras da cena"}}
 
 	{{#if gm}}
 	{{#if contadores.length}}

@@ -1,0 +1,11 @@
+{{#if regras.length}}
+<section class="rf-regras">
+	<h2><i class="fa-solid fa-book-open" aria-hidden="true"></i> {{#if titulo}}{{titulo}}{{else}}Regras da cena{{/if}}</h2>
+	{{#each regras}}
+	<details class="rf-regra" {{#if ../aberto}}open{{/if}}>
+		<summary><i class="{{icone}}" aria-hidden="true"></i> <span class="rf-regra-titulo">{{titulo}}</span> <small class="rf-regra-fonte">{{fonte}}</small></summary>
+		<div class="rf-texto rf-regra-corpo">{{{html}}}</div>
+	</details>
+	{{/each}}
+</section>
+{{/if}}

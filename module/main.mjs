@@ -26,7 +26,7 @@ const atualizarDesafios = foundry.utils.debounce(() => {
 Hooks.once("init", () => {
 	registrarConfiguracoes();
 	document.body.classList.toggle("reta-final-kult", opcao("temaKult"));
-	foundry.applications.handlebars.loadTemplates([`modules/${MODULO}/templates/ator-linha.hbs`]);
+	foundry.applications.handlebars.loadTemplates([`modules/${MODULO}/templates/ator-linha.hbs`, `modules/${MODULO}/templates/regras.hbs`]);
 	aoMudarConfiguracao(() => {
 		if (!game.ready) return;
 		atualizarCirculo();

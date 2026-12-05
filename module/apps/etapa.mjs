@@ -4,6 +4,7 @@ import { ESTADOS_ETAPA, desafio, marcarEtapa, zerarEtapa } from "../desafios.mjs
 import { descreverRolagem, rolarEtapa } from "../rolagem.mjs";
 import { avisar, pedirAoMestre } from "../socket.mjs";
 import { enriquecer } from "../texto.mjs";
+import { prepararRegras, regrasDaEtapa, regrasDoDesafio, mesmaRegra } from "../regras.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -110,6 +111,11 @@ export class EtapaApp extends HandlebarsApplicationMixin(ApplicationV2) {
 			total: d.etapas.length,
 			estadoInfo: ESTADOS_ETAPA[e.estado],
 			texto: await enriquecer(e.texto),
+			sucesso: await enriquecer(e.sucesso),
+			falha: await enriquecer(e.falha),
+			regras: await prepararRegras(regrasDaEtapa(e)),
+			regrasCena: await prepararRegras(regrasDoDesafio(d).filter((r) => !regrasDaEtapa(e).some((x) => mesmaRegra(x, r)))),
+			temCriterios: !!(e.sucesso || e.falha),
 			pct: e.alvo ? Math.min(100, Math.round((e.progresso / e.alvo) * 100)) : 0,
 			grupos,
 			temAtor: !!this.atorId,

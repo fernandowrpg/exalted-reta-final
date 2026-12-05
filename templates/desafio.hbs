@@ -31,6 +31,12 @@
 		<div class="rf-texto">{{{venceQuando}}}</div>
 	</section>
 	{{/if}}
+	{{#if perdeQuando}}
+	<section class="rf-vence rf-perde">
+		<h2><i class="fa-solid fa-skull-crossbones" aria-hidden="true"></i> Perde quando</h2>
+		<div class="rf-texto">{{{perdeQuando}}}</div>
+	</section>
+	{{/if}}
 
 	{{#if contadores.length}}
 	<section class="rf-contadores">
@@ -70,6 +76,8 @@
 						{{#if alvo}}<span>Progresso {{progresso}}/{{alvo}}</span>{{else}}{{#if progresso}}<span>Progresso {{progresso}}</span>{{/if}}{{/if}}
 						{{#each rolagens}}<span class="rf-etiqueta" data-tooltip="{{descricao}}"><i class="fa-solid fa-dice-d10" aria-hidden="true"></i> {{rotulo}}</span>{{/each}}
 					</div>
+					{{#if sucesso}}<p class="rf-criterio rf-criterio-sucesso"><b>Sucesso:</b> {{sucesso}}</p>{{/if}}
+					{{#if falha}}<p class="rf-criterio rf-criterio-falha"><b>Falha:</b> {{falha}}</p>{{/if}}
 					{{#if ultima}}<div class="rf-etapa-ultima">Última: {{ultima.ator}} · {{ultima.sucessos}} sucessos{{#if ultima.faixa}} · {{ultima.faixa}}{{/if}}</div>{{/if}}
 				</div>
 				{{#if @root.gm}}
@@ -84,6 +92,8 @@
 			{{/each}}
 		</ol>
 	</section>
+
+	{{> "modules/exalted-reta-final/templates/regras.hbs" regras=regras aberto=false}}
 
 	{{#if participantes.length}}
 	<section class="rf-atores">
