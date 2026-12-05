@@ -1,23 +1,23 @@
 {{#if faltando}}
-<li class="rf-ator-linha faltando"><i class="fa-solid fa-user-slash"></i> <span>{{nome}}</span> <small>não encontrado no mundo</small></li>
+<li class="rf-ator-linha faltando"><i class="fa-solid fa-user-slash" aria-hidden="true"></i> <span>{{nome}}</span> <small>não encontrado no mundo</small></li>
 {{else}}
 <li class="rf-ator-linha" data-actor="{{id}}">
-	<img src="{{img}}" alt="" {{#if podeVer}}data-action="ficha" data-tooltip="Abrir a ficha"{{/if}}>
+	{{#if podeVer}}<button type="button" class="rf-retrato-botao" data-action="ficha" data-tooltip="Abrir a ficha" aria-label="Abrir a ficha de {{nome}}"><img src="{{img}}" alt=""></button>{{else}}<img src="{{img}}" alt="">{{/if}}
 	<div class="rf-ator-corpo">
 		<div class="rf-painel-linha">
 			<span class="rf-painel-nome">{{nome}}</span>
 			{{#if dono}}
 				{{#if pools.length}}
-					{{#each pools}}<a class="rf-painel-botao rf-pool" data-action="rolarPerigo" data-pool="{{chave}}" data-tooltip="Rolar a pool {{chave}} ({{valor}}): {{acoes}}">{{valor}}</a>{{/each}}
+					{{#each pools}}<button type="button" class="rf-icone-botao rf-pool" data-action="rolarPerigo" data-pool="{{chave}}" data-tooltip="Rolar a pool {{chave}} ({{valor}}): {{acoes}}" aria-label="Rolar a pool {{chave}} de {{../nome}}: {{valor}} dados">{{valor}}</button>{{/each}}
 				{{else}}
-					<a class="rf-painel-botao" data-action="rolarPerigo" data-tooltip="Abrir o rolador"><i class="fa-solid fa-dice-d10"></i></a>
+					<button type="button" class="rf-icone-botao" data-action="rolarPerigo" data-tooltip="Abrir o rolador" aria-label="Rolar com {{nome}}"><i class="fa-solid fa-dice-d10" aria-hidden="true"></i></button>
 				{{/if}}
 			{{/if}}
 		</div>
 		{{#each barras}}
 		<div class="rf-barra rf-barra-{{tipo}} faixa-{{faixa}}" data-tooltip="{{dica}}">
 			<span class="rf-barra-rotulo">{{rotulo}}</span>
-			<span class="rf-barra-trilho"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
+			<span class="rf-barra-trilho" aria-hidden="true"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
 			<span class="rf-barra-valor">{{texto}}</span>
 		</div>
 		{{/each}}

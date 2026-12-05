@@ -17,6 +17,13 @@
 	--rf-ouro: #b08a4a;
 	--rf-ouro-escuro: #7a5a22;
 	--rf-verde: #7d8f5a;
+	/* Versões de texto com contraste AA (WCAG 2.2): brasa e ouro-claro sobre tinta, sangue-texto e verde-escuro sobre papel. */
+	--rf-brasa: #ec8063;
+	--rf-ouro-claro: #c9a35f;
+	--rf-sangue-texto: #8a2214;
+	--rf-verde-escuro: #3f5a1f;
+	--rf-verde-claro: #a9c27a;
+	--rf-foco: #f2a65a;
 	--rf-fonte-titulo: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
 	--rf-fonte-italico: "IM Fell English", Georgia, serif;
 	--rf-fonte-corpo: "Crimson Pro", "Iowan Old Style", Georgia, serif;
@@ -76,7 +83,7 @@
 }
 
 .rf-painel .rf-painel-topo > i:first-child {
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 	filter: drop-shadow(0 0 3px rgba(163, 40, 26, 0.6));
 }
 
@@ -98,7 +105,7 @@
 
 .rf-painel .rf-painel-acoes sup {
 	font-family: var(--rf-fonte-rotulo);
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 	font-weight: 600;
 }
 
@@ -170,7 +177,7 @@
 	background: var(--rf-osso);
 	color: var(--rf-sangue-escuro);
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	font-weight: 600;
 	line-height: 18px;
 	text-align: center;
@@ -195,26 +202,30 @@
 	gap: 0.3rem;
 	padding: 0.3rem 0.2rem;
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.7rem;
+	font-size: 0.78rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--rf-cinza);
-	border-bottom: 2px solid transparent;
+	color: var(--rf-osso-suave);
+	border-bottom: 3px solid transparent;
 }
 
-.rf-painel .rf-aba sup {
-	font-size: 0.65rem;
+.rf-painel .rf-aba-total {
+	font-size: 0.75rem;
 	color: var(--rf-cinza);
+}
+
+.rf-painel .rf-aba.ativa .rf-aba-total {
+	color: var(--rf-osso-suave);
 }
 
 .rf-painel .rf-aba.ativa {
 	color: var(--rf-osso);
-	border-bottom-color: var(--rf-sangue);
-	background: linear-gradient(180deg, transparent, rgba(163, 40, 26, 0.18));
+	border-bottom-color: var(--rf-brasa);
+	background: linear-gradient(180deg, transparent, rgba(163, 40, 26, 0.22));
 }
 
 .rf-painel .rf-aba-ascendido.ativa {
-	border-bottom-color: var(--rf-ouro);
+	border-bottom-color: var(--rf-ouro-claro);
 	background: linear-gradient(180deg, transparent, rgba(176, 138, 74, 0.18));
 }
 
@@ -286,7 +297,7 @@
 	border-radius: 50%;
 	background: var(--rf-sangue);
 	color: var(--rf-osso);
-	font-size: 0.55rem;
+	font-size: 0.6rem;
 	line-height: 16px;
 	text-align: center;
 }
@@ -316,25 +327,18 @@
 	color: var(--rf-osso);
 }
 
-.reta-final .rf-painel-botao {
-	color: var(--rf-cinza);
-	font-size: 0.8rem;
-}
 
-.reta-final .rf-painel-botao.ligado {
-	color: var(--rf-ouro);
-}
 
 .reta-final .rf-painel-sub {
 	font-family: var(--rf-fonte-italico);
 	font-style: italic;
-	font-size: 0.8rem;
+	font-size: 0.85rem;
 	color: var(--rf-osso-suave);
 	text-transform: capitalize;
 }
 
 .reta-final .rf-painel-sub .online {
-	color: #a9c27a;
+	color: var(--rf-verde-claro);
 }
 
 .rf-painel.recolhido .rf-painel-detalhe {
@@ -344,30 +348,48 @@
 /* Barras */
 .reta-final .rf-barra {
 	display: grid;
-	grid-template-columns: 3.1rem 1fr auto;
+	grid-template-columns: 3.4rem 1fr auto;
 	align-items: center;
 	gap: 0.35rem;
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.68rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.04em;
 }
 
 .reta-final .rf-barra-rotulo {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	text-transform: uppercase;
-	color: var(--rf-cinza);
+	color: var(--rf-osso-suave);
+}
+
+/* Contadores têm nomes longos: nome e valor em cima, trilho embaixo. */
+.reta-final .rf-barra-contador {
+	grid-template-columns: 1fr auto;
+	row-gap: 0.1rem;
+}
+
+.reta-final .rf-barra-contador .rf-barra-rotulo {
+	white-space: normal;
+}
+
+.reta-final .rf-barra-contador .rf-barra-trilho {
+	grid-column: 1 / -1;
+	grid-row: 2;
 }
 
 .reta-final .rf-barra-trilho {
-	height: 7px;
+	height: 8px;
 	background: rgba(0, 0, 0, 0.6);
-	border: 1px solid var(--rf-tinta-3);
+	border: 1px solid var(--rf-cinza);
 	overflow: hidden;
 }
 
 .reta-final .rf-barra-nivel {
 	display: block;
 	height: 100%;
-	background: linear-gradient(90deg, var(--rf-sangue-escuro), var(--rf-sangue));
+	background: linear-gradient(90deg, var(--rf-sangue), var(--rf-brasa));
 	transition: width 0.3s ease;
 }
 
@@ -403,24 +425,24 @@
 	flex-wrap: wrap;
 	gap: 0.2rem 0.45rem;
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.72rem;
+	font-size: 0.8rem;
 	color: var(--rf-osso);
 }
 
 .reta-final .rf-dado small {
-	font-size: 0.6rem;
+	font-size: 0.7rem;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 	color: var(--rf-cinza);
 }
 
 .reta-final .rf-dado.anima-media {
-	color: var(--rf-ouro);
+	color: var(--rf-ouro-claro);
 }
 
 .reta-final .rf-dado.anima-alta {
-	color: #e0603f;
-	text-shadow: 0 0 6px rgba(224, 96, 63, 0.6);
+	color: var(--rf-brasa);
+	font-weight: 600;
 }
 
 /* Lista de desafios */
@@ -441,13 +463,23 @@
 	background: radial-gradient(circle, rgba(163, 40, 26, 0.5), transparent 70%);
 }
 
-.rf-painel .estado-concluido,
-.rf-painel .estado-falhou {
-	opacity: 0.6;
+.rf-painel .estado-concluido .rf-desafio-icone,
+.rf-painel .estado-falhou .rf-desafio-icone {
+	border-style: dashed;
 }
 
 .rf-painel .rf-desafio-item.oculto .rf-painel-nome {
+	font-family: var(--rf-fonte-italico);
 	font-style: italic;
+	color: var(--rf-osso-suave);
+}
+
+.reta-final .rf-oculto-rotulo {
+	font-family: var(--rf-fonte-rotulo);
+	font-style: normal;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--rf-cinza);
 }
 
@@ -456,17 +488,17 @@
 }
 
 .reta-final .rf-estado-ativo {
-	color: #e0603f;
+	color: var(--rf-brasa);
 }
 
 .reta-final .rf-estado-concluido,
 .reta-final .rf-estado-sucesso {
-	color: #a9c27a;
+	color: var(--rf-verde-claro);
 }
 
 .reta-final .rf-estado-falhou,
 .reta-final .rf-estado-falha {
-	color: #d0563e;
+	color: var(--rf-brasa);
 }
 
 .reta-final .rf-estado-pendente {
@@ -511,7 +543,7 @@
 }
 
 .application.reta-final.rf-janela > .window-header .window-icon {
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 }
 
 .application.reta-final.rf-janela > .window-header button {
@@ -567,7 +599,7 @@
 	color: var(--rf-ferrugem);
 }
 
-.reta-final h1 {
+.reta-final .rf-cabeca h1 {
 	margin: 0;
 	border: none;
 	font-family: var(--rf-fonte-titulo);
@@ -577,7 +609,7 @@
 	color: var(--rf-vazio);
 }
 
-.reta-final .rf-janela h2 {
+.reta-final.rf-janela h2 {
 	display: flex;
 	align-items: center;
 	gap: 0.45rem;
@@ -586,17 +618,17 @@
 	border-bottom: 1px solid rgba(122, 46, 28, 0.45);
 	font-family: var(--rf-fonte-rotulo);
 	font-weight: 500;
-	font-size: 0.85rem;
+	font-size: 0.9rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--rf-sangue-escuro);
 }
 
-.reta-final .rf-janela h2 i {
-	color: var(--rf-sangue);
+.reta-final.rf-janela h2 i {
+	color: var(--rf-sangue-texto);
 }
 
-.reta-final .rf-janela h3 {
+.reta-final.rf-janela h3 {
 	margin: 0;
 	border: none;
 	font-family: var(--rf-fonte-titulo);
@@ -611,21 +643,21 @@
 	text-transform: uppercase;
 }
 
-.reta-final .rf-janela .rf-estado-ativo {
-	color: var(--rf-sangue);
+.reta-final.rf-janela .rf-cabeca .rf-estado-ativo {
+	color: var(--rf-sangue-texto);
 }
 
-.reta-final .rf-janela .rf-estado-concluido,
-.reta-final .rf-janela .rf-estado-sucesso {
-	color: #4f6b2a;
+.reta-final.rf-janela .rf-cabeca .rf-estado-concluido,
+.reta-final.rf-janela .rf-cabeca .rf-estado-sucesso {
+	color: var(--rf-verde-escuro);
 }
 
-.reta-final .rf-janela .rf-estado-falhou,
-.reta-final .rf-janela .rf-estado-falha {
-	color: var(--rf-sangue);
+.reta-final.rf-janela .rf-cabeca .rf-estado-falhou,
+.reta-final.rf-janela .rf-cabeca .rf-estado-falha {
+	color: var(--rf-sangue-texto);
 }
 
-.reta-final .rf-janela .rf-estado-pendente {
+.reta-final.rf-janela .rf-cabeca .rf-estado-pendente {
 	color: var(--rf-tinta-suave);
 }
 
@@ -635,14 +667,15 @@
 }
 
 .reta-final.rf-janela button {
-	min-height: 0;
+	min-height: 24px;
+	min-width: 24px;
 	padding: 0.25rem 0.55rem;
 	border: 1px solid var(--rf-tinta-suave);
 	border-radius: 1px;
 	background: linear-gradient(180deg, var(--rf-tinta-2), var(--rf-vazio));
 	color: var(--rf-osso);
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.78rem;
+	font-size: 0.82rem;
 	letter-spacing: 0.05em;
 	box-shadow: none;
 }
@@ -671,7 +704,10 @@
 
 .reta-final.rf-janela .rf-estados button.ativo {
 	background: linear-gradient(180deg, var(--rf-sangue), var(--rf-sangue-escuro));
-	border-color: var(--rf-sangue);
+	border: 2px solid var(--rf-vazio);
+	outline: 1px solid var(--rf-sangue-texto);
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 /* Texto do mestre */
@@ -722,7 +758,7 @@
 	font-family: var(--rf-fonte-titulo);
 	font-size: 2.6rem;
 	line-height: 0.85;
-	color: var(--rf-sangue);
+	color: var(--rf-sangue-texto);
 }
 
 /* Contadores */
@@ -755,13 +791,12 @@
 .reta-final .rf-contador-valor {
 	font-family: var(--rf-fonte-titulo);
 	font-size: 1.4rem;
-	color: var(--rf-sangue);
-	text-shadow: 0 0 8px rgba(163, 40, 26, 0.6);
+	color: var(--rf-brasa);
 }
 
 .reta-final .rf-contador-valor small {
-	font-size: 0.8rem;
-	color: var(--rf-cinza);
+	font-size: 0.85rem;
+	color: var(--rf-osso-suave);
 }
 
 .reta-final .rf-pips {
@@ -776,30 +811,29 @@
 	height: 22px;
 	display: grid;
 	place-items: center;
-	border: 1px solid var(--rf-tinta-suave);
+	border: 1px solid var(--rf-cinza);
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.68rem;
-	color: var(--rf-cinza);
+	font-size: 0.72rem;
+	color: var(--rf-osso-suave);
 	transform: rotate(45deg) scale(0.78);
 }
 
 .reta-final .rf-pip.marco {
-	border-color: var(--rf-ouro);
-	color: var(--rf-ouro);
+	border: 2px solid var(--rf-ouro-claro);
+	color: var(--rf-ouro-claro);
 }
 
 .reta-final .rf-pip.cheio {
-	border-color: var(--rf-sangue);
+	border-color: var(--rf-brasa);
 	background: var(--rf-sangue);
 	color: var(--rf-osso);
-	box-shadow: 0 0 6px rgba(163, 40, 26, 0.7);
 }
 
 .reta-final .rf-marcos {
 	list-style: none;
 	margin: 0.3rem 0 0;
 	padding: 0;
-	font-size: 0.85rem;
+	font-size: 0.9rem;
 	color: var(--rf-osso-suave);
 }
 
@@ -811,7 +845,7 @@
 	display: inline-block;
 	min-width: 1.2rem;
 	font-family: var(--rf-fonte-rotulo);
-	color: var(--rf-ouro);
+	color: var(--rf-ouro-claro);
 }
 
 .reta-final .rf-marcos li.atingido {
@@ -819,7 +853,7 @@
 }
 
 .reta-final .rf-marcos li.atingido b {
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 }
 
 /* Etapas */
@@ -841,13 +875,13 @@
 }
 
 .reta-final .rf-etapa-cartao.estado-sucesso {
-	border-left-color: #4f6b2a;
-	opacity: 0.75;
+	border-left-color: var(--rf-verde-escuro);
+	background: rgba(63, 90, 31, 0.08);
 }
 
 .reta-final .rf-etapa-cartao.estado-falha {
-	border-left-color: var(--rf-sangue);
-	opacity: 0.75;
+	border-left-color: var(--rf-sangue-texto);
+	background: rgba(163, 40, 26, 0.06);
 }
 
 .reta-final .rf-etapa-n {
@@ -879,7 +913,7 @@
 }
 
 .reta-final .rf-etapa-titulo i {
-	font-size: 0.7rem;
+	font-size: 0.75rem;
 	color: var(--rf-ferrugem);
 }
 
@@ -889,7 +923,7 @@
 	gap: 0.3rem 0.6rem;
 	margin-top: 0.15rem;
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.72rem;
+	font-size: 0.8rem;
 	letter-spacing: 0.04em;
 	color: var(--rf-tinta-suave);
 }
@@ -915,7 +949,7 @@
 	padding: 0.05rem 0.35rem;
 	border: 1px solid rgba(74, 63, 55, 0.35);
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.7rem;
+	font-size: 0.78rem;
 	letter-spacing: 0.03em;
 	color: var(--rf-tinta);
 	background: rgba(255, 255, 255, 0.35);
@@ -926,11 +960,11 @@
 }
 
 .reta-final .rf-etiqueta.bom i {
-	color: #4f6b2a;
+	color: var(--rf-verde-escuro);
 }
 
 .reta-final .rf-etiqueta.ruim i {
-	color: var(--rf-sangue);
+	color: var(--rf-sangue-texto);
 }
 
 /* Atores (participantes e perigos) */
@@ -959,8 +993,8 @@
 .reta-final .rf-ator-linha.faltando {
 	align-items: center;
 	background: transparent;
-	color: var(--rf-sangue);
-	border: 1px dashed var(--rf-sangue);
+	color: var(--rf-sangue-texto);
+	border: 1px dashed var(--rf-sangue-texto);
 	font-family: var(--rf-fonte-italico);
 }
 
@@ -992,7 +1026,7 @@
 	padding: 0 0.2rem;
 	border: 1px solid var(--rf-ferrugem);
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.72rem;
+	font-size: 0.8rem;
 	text-align: center;
 	color: var(--rf-osso);
 }
@@ -1041,8 +1075,7 @@
 }
 
 .reta-final .rf-niveis li.escolhido b {
-	color: var(--rf-sangue);
-	text-shadow: 0 0 6px rgba(163, 40, 26, 0.6);
+	color: var(--rf-brasa);
 }
 
 .reta-final .rf-notas {
@@ -1059,7 +1092,7 @@
 	gap: 0.5rem;
 	margin-bottom: 0.5rem;
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.78rem;
+	font-size: 0.82rem;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--rf-tinta-suave);
@@ -1097,7 +1130,7 @@
 
 .reta-final.rf-janela .rf-rolar > i {
 	font-size: 1.5rem;
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 }
 
 .reta-final.rf-janela .rf-rolar:hover > i {
@@ -1118,7 +1151,7 @@
 }
 
 .reta-final .rf-rolar small {
-	font-size: 0.72rem;
+	font-size: 0.8rem;
 	color: var(--rf-osso-suave);
 }
 
@@ -1149,7 +1182,7 @@
 	color: var(--rf-osso);
 	font-family: var(--rf-fonte-rotulo);
 	font-weight: 500;
-	font-size: 0.7rem;
+	font-size: 0.78rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	text-align: left;
@@ -1198,13 +1231,13 @@
 }
 
 .reta-final .rf-contador-mini b {
-	color: var(--rf-sangue);
+	color: var(--rf-brasa);
 	font-size: 0.95rem;
 }
 
 .reta-final.rf-janela .rf-contador-mini button {
 	padding: 0 0.3rem;
-	font-size: 0.65rem;
+	font-size: 0.75rem;
 }
 
 /* Histórico */
@@ -1234,7 +1267,7 @@
 }
 
 .reta-final .rf-historico li.passou .rf-historico-num {
-	background: #3b4a22;
+	background: var(--rf-verde-escuro);
 }
 
 .reta-final .rf-historico li.falhou .rf-historico-num {
@@ -1247,7 +1280,7 @@
 
 .reta-final .rf-historico-hora {
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.7rem;
+	font-size: 0.78rem;
 	color: var(--rf-tinta-suave);
 }
 
@@ -1269,8 +1302,8 @@
 	color: var(--rf-osso);
 	border: 1px solid var(--rf-ferrugem);
 	font-family: "IBM Plex Mono", Consolas, "Courier New", monospace;
-	font-size: 0.8rem;
-	line-height: 1.35;
+	font-size: 0.9rem;
+	line-height: 1.4;
 	tab-size: 2;
 }
 
@@ -1296,7 +1329,7 @@
 	background: rgba(0, 0, 0, 0.08);
 	border: none;
 	color: var(--rf-sangue-escuro);
-	font-size: 0.85em;
+	font-size: 0.9em;
 }
 
 /* ===================== Cartões no chat ===================== */
@@ -1324,11 +1357,10 @@
 
 .reta-final .rf-cartao-sub {
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.65rem;
+	font-size: 0.75rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: var(--rf-ferrugem);
-	filter: brightness(1.6);
+	color: var(--rf-brasa);
 }
 
 .reta-final.rf-cartao h3 {
@@ -1386,13 +1418,13 @@
 
 .reta-final .rf-cartao-progresso {
 	font-family: var(--rf-fonte-rotulo);
-	font-size: 0.78rem;
+	font-size: 0.82rem;
 	letter-spacing: 0.04em;
 	color: var(--rf-osso-suave);
 }
 
 .reta-final .rf-cartao-concluiu {
-	color: #a9c27a;
+	color: var(--rf-verde-claro);
 	font-family: var(--rf-fonte-rotulo);
 	font-size: 0.8rem;
 	letter-spacing: 0.06em;
@@ -1417,8 +1449,7 @@
 }
 
 .reta-final .rf-cartao-contador b {
-	color: var(--rf-sangue);
-	filter: brightness(1.3);
+	color: var(--rf-brasa);
 	font-size: 0.95rem;
 }
 
@@ -1431,6 +1462,211 @@
 
 .reta-final .rf-cartao-marco b {
 	font-family: var(--rf-fonte-rotulo);
-	color: var(--rf-ouro);
+	color: var(--rf-ouro-claro);
 	margin-right: 0.2rem;
+}
+
+/* ===================== Acessibilidade (WCAG 2.2) ===================== */
+
+/* Texto só para leitores de tela. */
+.reta-final .rf-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Botões dos painéis: sem o visual padrão do Foundry, alvo mínimo de 24x24 (2.5.8). */
+.reta-final.rf-painel button {
+	width: auto;
+	height: auto;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 2px;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	cursor: pointer;
+}
+
+.reta-final .rf-icone-botao {
+	flex: 0 0 auto;
+	display: inline-grid;
+	place-items: center;
+	min-width: 24px;
+	min-height: 24px;
+	color: var(--rf-osso-suave);
+	font-size: 0.85rem;
+}
+
+.reta-final.rf-painel .rf-icone-botao:hover {
+	color: var(--rf-osso);
+	background: rgba(239, 230, 214, 0.1);
+}
+
+.reta-final .rf-icone-botao.ligado,
+.reta-final .rf-icone-botao[aria-pressed="true"] {
+	color: var(--rf-ouro-claro);
+}
+
+.reta-final.rf-painel .rf-painel-nome {
+	text-align: left;
+	font-family: var(--rf-fonte-titulo);
+	font-size: 1rem;
+	color: var(--rf-osso);
+	min-height: 24px;
+}
+
+.reta-final.rf-painel .rf-painel-nome:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.reta-final.rf-painel .rf-aba {
+	min-height: 28px;
+	border-radius: 0;
+	border-bottom: 3px solid transparent;
+}
+
+.reta-final.rf-painel .rf-aba:hover {
+	color: var(--rf-osso);
+	background: rgba(239, 230, 214, 0.06);
+}
+
+.reta-final.rf-painel .rf-aba.ativa {
+	border-bottom-color: var(--rf-brasa);
+}
+
+.reta-final.rf-painel .rf-aba-ascendido.ativa {
+	border-bottom-color: var(--rf-ouro-claro);
+}
+
+.reta-final .rf-retrato-botao {
+	display: block;
+	line-height: 0;
+}
+
+.reta-final.rf-janela button.rf-retrato-botao {
+	flex: 0 0 44px;
+	padding: 0;
+	border: none;
+	background: none;
+}
+
+.reta-final.rf-janela button.rf-retrato-botao:hover {
+	background: none;
+	box-shadow: none;
+}
+
+/* Botões com cara de texto dentro das janelas (título da etapa, sobretítulo, nível). */
+.reta-final.rf-janela button.rf-etapa-titulo,
+.reta-final.rf-janela button.rf-sobretitulo,
+.reta-final.rf-janela button.rf-nivel-botao {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.35rem;
+	width: auto;
+	padding: 0;
+	border: none;
+	background: none;
+	box-shadow: none;
+	text-align: left;
+	letter-spacing: inherit;
+}
+
+.reta-final.rf-janela button.rf-etapa-titulo {
+	font-family: var(--rf-fonte-titulo);
+	font-size: 1.1rem;
+	color: var(--rf-vazio);
+}
+
+.reta-final.rf-janela button.rf-sobretitulo {
+	font-family: var(--rf-fonte-rotulo);
+	font-size: 0.78rem;
+	letter-spacing: 0.14em;
+	color: var(--rf-ferrugem);
+}
+
+.reta-final.rf-janela button.rf-nivel-botao {
+	flex: 0 0 9.5rem;
+	color: inherit;
+}
+
+.reta-final.rf-janela button.rf-etapa-titulo:hover,
+.reta-final.rf-janela button.rf-sobretitulo:hover,
+.reta-final.rf-janela button.rf-nivel-botao:hover {
+	background: none;
+	box-shadow: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Foco sempre visível (2.4.7, 2.4.11): anel escuro com brilho, legível no papel e na tinta. */
+.reta-final :is(button, a, select, textarea, input):focus-visible,
+.reta-final-diretorio button:focus-visible {
+	outline: 2px solid var(--rf-vazio);
+	outline-offset: 1px;
+	box-shadow: 0 0 0 4px var(--rf-foco);
+}
+
+.reta-final.rf-painel :is(button, a):focus-visible {
+	outline-color: var(--rf-foco);
+	box-shadow: 0 0 0 4px var(--rf-vazio);
+}
+
+/* Minimizado: o botão de restaurar continua no selo para o teclado, sem atrapalhar o arraste. */
+.rf-painel.minimizado .rf-painel-topo > .rf-painel-acoes {
+	display: block !important;
+	position: absolute;
+	inset: 0;
+}
+
+.rf-painel.minimizado .rf-painel-acoes > :not([data-action="minimizar"]) {
+	display: none !important;
+}
+
+.reta-final.rf-painel.minimizado [data-action="minimizar"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.reta-final.rf-painel.minimizado:focus-within {
+	outline: 2px solid var(--rf-foco);
+	outline-offset: 3px;
+}
+
+/* Menos movimento para quem pede (2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+	.reta-final *,
+	.reta-final.rf-painel {
+		transition: none !important;
+		animation: none !important;
+	}
+
+	.reta-final.rf-painel.minimizado:hover {
+		transform: none;
+	}
+}
+
+/* Modo de alto contraste do sistema. */
+@media (forced-colors: active) {
+	.reta-final .rf-barra-nivel,
+	.reta-final .rf-pip.cheio {
+		background: CanvasText !important;
+		forced-color-adjust: none;
+	}
 }

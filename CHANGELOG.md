@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.1
+
+- Acessibilidade e legibilidade pela WCAG 2.2 (nível AA):
+  - Textos e ícones com contraste de pelo menos 4,5:1. O vermelho-sangue sobre fundo escuro virou brasa, e o verde e o vermelho sobre o papel ficaram mais escuros.
+  - Foco visível em todos os controles. Tudo funciona pelo teclado, inclusive restaurar o painel minimizado.
+  - Controles com área mínima de 24×24 px. Letras miúdas ficaram maiores.
+  - Botões só de ícone têm nome para leitores de tela. Abas, estados e seleções anunciam o estado atual.
+  - Desafios e etapas concluídos não ficam mais translúcidos.
+  - Respeita "reduzir movimento" e o modo de alto contraste do sistema.
+- O tema Kult usa brasa nos destaques da interface do Foundry e mostra o foco do teclado.
+- Os títulos das janelas de desafio e etapa voltam a aparecer, e os títulos de seção têm o tamanho certo.
+- Os nomes longos de contadores não quebram mais a barra no painel.
+- NPCs criados pelo Essence Antagonist Forge contam como inimigos em qualquer pasta, salvo nas pastas de aliados.
+- Corrige um erro ao abrir pela primeira vez a janela de um desafio ou de uma etapa.
+
 ## 0.1.0
 
 - Painel do Círculo, com abas para os semideuses atuais, os ascendidos e os possíveis inimigos: vida, motes, anima, Power, Will, defesas, Resolve, pools e grupo de batalha. O mestre revela inimigos aos jogadores e move semideuses para os ascendidos.

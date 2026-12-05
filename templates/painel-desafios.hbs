@@ -1,41 +1,41 @@
-<div class="rf-painel-conteudo">
+<section class="rf-painel-conteudo" aria-label="Reta Final">
 	<header class="rf-painel-topo" data-tooltip="Arraste para mover; clique duplo para voltar à posição padrão">
-		<i class="fa-solid fa-scroll"></i>
+		<i class="fa-solid fa-scroll" aria-hidden="true"></i>
 		<strong>Reta Final</strong>
 		<span class="rf-painel-acoes">
 			{{#if gm}}
-			<a data-action="novo" data-tooltip="Novo desafio"><i class="fa-solid fa-plus"></i></a>
-			<a data-action="importar" data-tooltip="Importar desafios (JSON)"><i class="fa-solid fa-file-import"></i></a>
-			<a data-action="exportar" data-tooltip="Exportar os desafios (JSON)"><i class="fa-solid fa-file-export"></i></a>
+			<button type="button" class="rf-icone-botao" data-action="novo" data-tooltip="Novo desafio" aria-label="Novo desafio"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+			<button type="button" class="rf-icone-botao" data-action="importar" data-tooltip="Importar desafios (JSON)" aria-label="Importar desafios"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
+			<button type="button" class="rf-icone-botao" data-action="exportar" data-tooltip="Exportar os desafios (JSON)" aria-label="Exportar desafios"><i class="fa-solid fa-file-export" aria-hidden="true"></i></button>
 			{{/if}}
-			{{#if ativos}}<sup>{{ativos}}</sup>{{/if}}
-			{{#unless minimizado}}<a data-action="recolher" data-tooltip="{{#if recolhido}}Mostrar detalhes{{else}}Mostrar só os títulos{{/if}}"><i class="fa-solid {{#if recolhido}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></a>{{/unless}}
-			<a data-action="minimizar" data-tooltip="{{#if minimizado}}Mostrar o painel{{else}}Minimizar o painel{{/if}}"><i class="fa-solid {{#if minimizado}}fa-window-maximize{{else}}fa-window-minimize{{/if}}"></i></a>
+			{{#if ativos}}<sup aria-label="{{ativos}} em jogo">{{ativos}}</sup>{{/if}}
+			{{#unless minimizado}}<button type="button" class="rf-icone-botao" data-action="recolher" aria-expanded="{{#if recolhido}}false{{else}}true{{/if}}" data-tooltip="{{#if recolhido}}Mostrar detalhes{{else}}Mostrar só os títulos{{/if}}" aria-label="{{#if recolhido}}Mostrar detalhes{{else}}Mostrar só os títulos{{/if}}"><i class="fa-solid {{#if recolhido}}fa-chevron-down{{else}}fa-chevron-up{{/if}}" aria-hidden="true"></i></button>{{/unless}}
+			<button type="button" class="rf-icone-botao" data-action="minimizar" data-tooltip="{{#if minimizado}}Mostrar o painel Reta Final{{else}}Minimizar o painel{{/if}}" aria-label="{{#if minimizado}}Mostrar o painel Reta Final{{else}}Minimizar o painel{{/if}}"><i class="fa-solid {{#if minimizado}}fa-window-maximize{{else}}fa-window-minimize{{/if}}" aria-hidden="true"></i></button>
 		</span>
 	</header>
 	<ul class="rf-painel-lista">
 		{{#each lista}}
 		<li class="rf-painel-item rf-desafio-item estado-{{estado}} {{#unless visivel}}oculto{{/unless}}" data-desafio="{{id}}">
-			<span class="rf-desafio-icone" data-tooltip="{{estadoInfo.rotulo}}"><i class="{{icone}}"></i></span>
+			<span class="rf-desafio-icone" aria-hidden="true"><i class="{{icone}}" aria-hidden="true"></i></span>
 			<div class="rf-painel-corpo">
 				<div class="rf-painel-linha">
-					<a class="rf-painel-nome" data-action="abrir" data-tooltip="Abrir o desafio">{{titulo}}</a>
+					<button type="button" class="rf-painel-nome" data-action="abrir" data-tooltip="Abrir o desafio" aria-label="Abrir o desafio {{titulo}}">{{titulo}}</button>
 					{{#if @root.gm}}
-					<a class="rf-painel-botao {{#if visivel}}ligado{{/if}}" data-action="visivel" data-tooltip="{{#if visivel}}Visível aos jogadores{{else}}Só o mestre vê{{/if}}"><i class="fa-solid {{#if visivel}}fa-eye{{else}}fa-eye-slash{{/if}}"></i></a>
-					<a class="rf-painel-botao" data-action="subir" data-tooltip="Subir"><i class="fa-solid fa-angle-up"></i></a>
-					<a class="rf-painel-botao" data-action="descer" data-tooltip="Descer"><i class="fa-solid fa-angle-down"></i></a>
+					<button type="button" class="rf-icone-botao {{#if visivel}}ligado{{/if}}" data-action="visivel" aria-pressed="{{#if visivel}}true{{else}}false{{/if}}" data-tooltip="{{#if visivel}}Visível aos jogadores{{else}}Só o mestre vê{{/if}}" aria-label="Visível aos jogadores: {{titulo}}"><i class="fa-solid {{#if visivel}}fa-eye{{else}}fa-eye-slash{{/if}}" aria-hidden="true"></i></button>
+					<button type="button" class="rf-icone-botao" data-action="subir" data-tooltip="Subir" aria-label="Subir {{titulo}}"><i class="fa-solid fa-angle-up" aria-hidden="true"></i></button>
+					<button type="button" class="rf-icone-botao" data-action="descer" data-tooltip="Descer" aria-label="Descer {{titulo}}"><i class="fa-solid fa-angle-down" aria-hidden="true"></i></button>
 					{{/if}}
 				</div>
 				<div class="rf-painel-sub">
-					{{#if local}}{{local}} · {{/if}}<span class="rf-estado-{{estado}}"><i class="{{estadoInfo.icone}}"></i> {{#if resultado}}{{resultado}}{{else}}{{estadoInfo.rotulo}}{{/if}}</span>
-					· {{feitas}}/{{total}} etapas
+					{{#if local}}{{local}} · {{/if}}<span class="rf-estado-{{estado}}"><i class="{{estadoInfo.icone}}" aria-hidden="true"></i> {{#if resultado}}{{resultado}}{{else}}{{estadoInfo.rotulo}}{{/if}}</span>
+					· {{feitas}}/{{total}} etapas{{#unless visivel}} · <span class="rf-oculto-rotulo">oculto</span>{{/unless}}
 				</div>
 				<div class="rf-painel-detalhe">
-					{{#if atual}}<div class="rf-painel-sub rf-proxima"><i class="fa-solid fa-angles-right"></i> {{atual}}</div>{{/if}}
+					{{#if atual}}<div class="rf-painel-sub rf-proxima"><i class="fa-solid fa-angles-right" aria-hidden="true"></i> {{atual}}</div>{{/if}}
 					{{#each contadores}}
 					<div class="rf-barra rf-barra-contador" data-tooltip="{{nome}}: {{valor}} de {{max}}">
 						<span class="rf-barra-rotulo">{{nome}}</span>
-						<span class="rf-barra-trilho"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
+						<span class="rf-barra-trilho" aria-hidden="true"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
 						<span class="rf-barra-valor">{{valor}}/{{max}}</span>
 					</div>
 					{{/each}}
@@ -43,7 +43,7 @@
 			</div>
 		</li>
 		{{else}}
-		<li class="rf-painel-vazio">Nenhum desafio ainda.{{#if gm}} Crie um com <i class="fa-solid fa-plus"></i> ou importe um JSON.{{/if}}</li>
+		<li class="rf-painel-vazio">Nenhum desafio ainda.{{#if gm}} Crie um com o botão + ou importe um JSON.{{/if}}</li>
 		{{/each}}
 	</ul>
-</div>
+</section>

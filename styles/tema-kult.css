@@ -5,7 +5,8 @@
  */
 body.reta-final-kult {
 	--color-warm-1: #c9a467;
-	--color-warm-2: #a3281a;
+	/* warm-2 vira texto de destaque e contorno de foco no núcleo: brasa no lugar do sangue para manter 4.5:1 sobre a tinta. */
+	--color-warm-2: #ec8063;
 	--color-warm-3: #5b1f12;
 	--color-cool-3: #4a3f37;
 	--color-cool-4: #2a211c;
@@ -53,14 +54,14 @@ body.reta-final-kult .application {
 
 /* Barra lateral e abas. */
 body.reta-final-kult #sidebar-tabs {
-	--sidebar-tab-active-color: #a3281a;
+	--sidebar-tab-active-color: #ec8063;
 }
 
 body.reta-final-kult #sidebar-tabs > menu button.active,
 body.reta-final-kult #sidebar-tabs [aria-pressed="true"] {
 	color: #efe6d6;
 	text-shadow: 0 0 8px #a3281a;
-	border-color: #a3281a;
+	border-color: #ec8063;
 }
 
 body.reta-final-kult .directory .directory-header,
@@ -98,13 +99,13 @@ body.reta-final-kult #hotbar .slot {
 
 body.reta-final-kult #scene-navigation .scene.view,
 body.reta-final-kult #scene-navigation .scene.active {
-	border-color: #a3281a;
+	border-color: #ec8063;
 	box-shadow: 0 0 8px rgba(163, 40, 26, 0.6);
 }
 
 body.reta-final-kult #scene-controls button.active,
 body.reta-final-kult #scene-controls [aria-pressed="true"] {
-	--control-active-border-color: #a3281a;
+	--control-active-border-color: #ec8063;
 	box-shadow: 0 0 8px rgba(163, 40, 26, 0.55);
 }
 
@@ -135,4 +136,10 @@ body.reta-final-kult #pause > img {
 body.reta-final-kult #pause figcaption {
 	font-family: "IM Fell English SC", Georgia, serif;
 	color: #efe6d6;
+}
+
+/* Foco visível em todo o Foundry com o tema (WCAG 2.4.7). */
+body.reta-final-kult :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+	outline: 2px solid #f2a65a;
+	outline-offset: 1px;
 }

@@ -20,8 +20,8 @@ export class DesafioApp extends HandlebarsApplicationMixin(ApplicationV2) {
 			app = new this({ desafioId });
 			this.janelas.set(desafioId, app);
 		}
+		if (app.rendered) app.bringToFront();
 		app.render({ force: true });
-		app.bringToFront?.();
 		return app;
 	}
 

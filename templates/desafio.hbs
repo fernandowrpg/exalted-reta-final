@@ -3,31 +3,31 @@
 	<p class="rf-painel-vazio">Este desafio não existe mais.</p>
 {{else}}
 	<header class="rf-cabeca">
-		<span class="rf-cabeca-icone"><i class="{{d.icone}}"></i></span>
+		<span class="rf-cabeca-icone"><i class="{{d.icone}}" aria-hidden="true"></i></span>
 		<div class="rf-cabeca-texto">
 			{{#if d.local}}<span class="rf-sobretitulo">{{d.local}}</span>{{/if}}
 			<h1>{{d.titulo}}</h1>
-			<span class="rf-estado rf-estado-{{d.estado}}"><i class="{{estadoInfo.icone}}"></i> {{estadoInfo.rotulo}}</span>
+			<span class="rf-estado rf-estado-{{d.estado}}"><i class="{{estadoInfo.icone}}" aria-hidden="true"></i> {{estadoInfo.rotulo}}</span>
 		</div>
 		{{#if gm}}
 		<div class="rf-cabeca-acoes">
-			<button type="button" data-action="mostrar" data-tooltip="Abrir na tela dos jogadores"><i class="fa-solid fa-tower-broadcast"></i></button>
-			<button type="button" data-action="editar" data-tooltip="Editar (JSON)"><i class="fa-solid fa-pen-nib"></i></button>
-			<button type="button" data-action="apagar" data-tooltip="Apagar o desafio"><i class="fa-solid fa-trash"></i></button>
+			<button type="button" data-action="mostrar" data-tooltip="Abrir na tela dos jogadores" aria-label="Abrir na tela dos jogadores"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></button>
+			<button type="button" data-action="editar" data-tooltip="Editar (JSON)" aria-label="Editar o desafio (JSON)"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></button>
+			<button type="button" data-action="apagar" data-tooltip="Apagar o desafio" aria-label="Apagar o desafio"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
 		</div>
 		{{/if}}
 	</header>
 
 	{{#if gm}}
-	<nav class="rf-estados">
-		{{#each estados}}<button type="button" class="{{#if atual}}ativo{{/if}}" data-action="estado" data-estado="{{chave}}"><i class="{{icone}}"></i> {{rotulo}}</button>{{/each}}
+	<nav class="rf-estados" aria-label="Estado do desafio">
+		{{#each estados}}<button type="button" class="{{#if atual}}ativo{{/if}}" aria-pressed="{{#if atual}}true{{else}}false{{/if}}" data-action="estado" data-estado="{{chave}}"><i class="{{icone}}" aria-hidden="true"></i> {{rotulo}}</button>{{/each}}
 	</nav>
 	{{/if}}
 
 	{{#if resumo}}<section class="rf-texto">{{{resumo}}}</section>{{/if}}
 	{{#if venceQuando}}
 	<section class="rf-vence">
-		<h2><i class="fa-solid fa-flag-checkered"></i> Vence quando</h2>
+		<h2><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Vence quando</h2>
 		<div class="rf-texto">{{{venceQuando}}}</div>
 	</section>
 	{{/if}}
@@ -38,13 +38,13 @@
 		<div class="rf-contador" data-contador="{{id}}">
 			<div class="rf-contador-topo">
 				<h3>{{nome}}</h3>
-				<span class="rf-contador-valor">{{valor}}<small>/{{max}}</small></span>
+				<span class="rf-contador-valor" aria-live="polite">{{valor}}<small>/{{max}}</small></span>
 				{{#if @root.gm}}
-				<button type="button" data-action="contador" data-delta="-1" data-tooltip="Baixar"><i class="fa-solid fa-minus"></i></button>
-				<button type="button" data-action="contador" data-delta="1" data-tooltip="Subir"><i class="fa-solid fa-plus"></i></button>
+				<button type="button" data-action="contador" data-delta="-1" data-tooltip="Baixar" aria-label="Baixar {{nome}}"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+				<button type="button" data-action="contador" data-delta="1" data-tooltip="Subir" aria-label="Subir {{nome}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
 				{{/if}}
 			</div>
-			<div class="rf-pips">
+			<div class="rf-pips" aria-hidden="true">
 				{{#each pips}}<span class="rf-pip {{#if cheio}}cheio{{/if}} {{#if marco}}marco{{/if}}" {{#if marco}}data-tooltip="{{v}}: {{marco}}"{{/if}}>{{v}}</span>{{/each}}
 			</div>
 			{{#if proximos.length}}
@@ -58,24 +58,24 @@
 	{{/if}}
 
 	<section class="rf-etapas">
-		<h2><i class="fa-solid fa-stairs"></i> Etapas</h2>
+		<h2><i class="fa-solid fa-stairs" aria-hidden="true"></i> Etapas</h2>
 		<ol>
 			{{#each etapas}}
 			<li class="rf-etapa-cartao estado-{{estado}}" data-etapa="{{id}}">
 				<span class="rf-etapa-n">{{n}}</span>
 				<div class="rf-etapa-corpo">
-					<a class="rf-etapa-titulo" data-action="etapa" data-tooltip="Abrir a etapa na sua janela">{{titulo}} <i class="fa-solid fa-up-right-from-square"></i></a>
+					<button type="button" class="rf-etapa-titulo" data-action="etapa" data-tooltip="Abrir a etapa na sua janela">{{titulo}} <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i><span class="rf-sr"> (abre em outra janela)</span></button>
 					<div class="rf-etapa-linha">
-						<span class="rf-estado-{{estado}}"><i class="{{estadoInfo.icone}}"></i> {{estadoInfo.rotulo}}</span>
+						<span class="rf-estado-{{estado}}"><i class="{{estadoInfo.icone}}" aria-hidden="true"></i> {{estadoInfo.rotulo}}</span>
 						{{#if alvo}}<span>Progresso {{progresso}}/{{alvo}}</span>{{else}}{{#if progresso}}<span>Progresso {{progresso}}</span>{{/if}}{{/if}}
-						{{#each rolagens}}<span class="rf-etiqueta" data-tooltip="{{descricao}}"><i class="fa-solid fa-dice-d10"></i> {{rotulo}}</span>{{/each}}
+						{{#each rolagens}}<span class="rf-etiqueta" data-tooltip="{{descricao}}"><i class="fa-solid fa-dice-d10" aria-hidden="true"></i> {{rotulo}}</span>{{/each}}
 					</div>
 					{{#if ultima}}<div class="rf-etapa-ultima">Última: {{ultima.ator}} · {{ultima.sucessos}} sucessos{{#if ultima.faixa}} · {{ultima.faixa}}{{/if}}</div>{{/if}}
 				</div>
 				{{#if @root.gm}}
 				<div class="rf-etapa-marcar">
-					<button type="button" data-action="marcar" data-estado="sucesso" data-tooltip="Superada"><i class="fa-solid fa-check"></i></button>
-					<button type="button" data-action="marcar" data-estado="falha" data-tooltip="Falhou"><i class="fa-solid fa-xmark"></i></button>
+					<button type="button" data-action="marcar" data-estado="sucesso" data-tooltip="Superada" aria-label="Marcar {{titulo}} como superada"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+					<button type="button" data-action="marcar" data-estado="falha" data-tooltip="Falhou" aria-label="Marcar {{titulo}} como falha"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 				</div>
 				{{/if}}
 			</li>
@@ -87,26 +87,26 @@
 
 	{{#if participantes.length}}
 	<section class="rf-atores">
-		<h2><i class="fa-solid fa-sun"></i> No desafio</h2>
+		<h2><i class="fa-solid fa-sun" aria-hidden="true"></i> No desafio</h2>
 		<ul>{{#each participantes}}{{> "modules/exalted-reta-final/templates/ator-linha.hbs"}}{{/each}}</ul>
 	</section>
 	{{/if}}
 
 	{{#if perigos.length}}
 	<section class="rf-atores rf-perigos">
-		<h2><i class="fa-solid fa-skull"></i> Perigos</h2>
+		<h2><i class="fa-solid fa-skull" aria-hidden="true"></i> Perigos</h2>
 		<ul>{{#each perigos}}{{> "modules/exalted-reta-final/templates/ator-linha.hbs"}}{{/each}}</ul>
 	</section>
 	{{/if}}
-	{{#if gm}}{{#if faltando}}<p class="rf-alerta"><i class="fa-solid fa-triangle-exclamation"></i> {{faltando}} ator(es) citados não existem no mundo com esse nome. Confira a grafia ou importe pelo Essence Antagonist Forge.</p>{{/if}}{{/if}}
+	{{#if gm}}{{#if faltando}}<p class="rf-alerta"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{faltando}} ator(es) citados não existem no mundo com esse nome. Confira a grafia ou importe pelo Essence Antagonist Forge.</p>{{/if}}{{/if}}
 
 	{{#if niveis.length}}
 	<section class="rf-niveis">
-		<h2><i class="fa-solid fa-ranking-star"></i> Níveis de vitória</h2>
+		<h2><i class="fa-solid fa-ranking-star" aria-hidden="true"></i> Níveis de vitória</h2>
 		<ul>
 			{{#each niveis}}
 			<li class="{{#if escolhido}}escolhido{{/if}}" data-nivel="{{id}}">
-				{{#if @root.gm}}<a data-action="resultado" data-tooltip="Marcar como resultado">{{/if}}<b>{{nome}}</b>{{#if @root.gm}}</a>{{/if}}
+				{{#if @root.gm}}<button type="button" class="rf-nivel-botao" data-action="resultado" aria-pressed="{{#if escolhido}}true{{else}}false{{/if}}" data-tooltip="Marcar como resultado"><b>{{nome}}</b></button>{{else}}<b>{{nome}}</b>{{/if}}{{#if escolhido}}<span class="rf-sr"> (resultado)</span>{{/if}}
 				{{#if condicao}}<span>{{condicao}}</span>{{/if}}
 			</li>
 			{{/each}}
@@ -116,7 +116,7 @@
 
 	{{#if notas}}
 	<section class="rf-notas">
-		<h2><i class="fa-solid fa-feather"></i> Notas do mestre</h2>
+		<h2><i class="fa-solid fa-feather" aria-hidden="true"></i> Notas do mestre</h2>
 		<div class="rf-texto">{{{notas}}}</div>
 	</section>
 	{{/if}}

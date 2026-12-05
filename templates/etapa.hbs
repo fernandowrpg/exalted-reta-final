@@ -5,14 +5,14 @@
 	<header class="rf-cabeca">
 		<span class="rf-cabeca-icone rf-etapa-n">{{n}}</span>
 		<div class="rf-cabeca-texto">
-			<a class="rf-sobretitulo" data-action="desafio" data-tooltip="Abrir o desafio">{{d.titulo}} · etapa {{n}} de {{total}}</a>
+			<button type="button" class="rf-sobretitulo" data-action="desafio" data-tooltip="Abrir o desafio">{{d.titulo}} · etapa {{n}} de {{total}}</button>
 			<h1>{{e.titulo}}</h1>
-			<span class="rf-estado rf-estado-{{e.estado}}"><i class="{{estadoInfo.icone}}"></i> {{estadoInfo.rotulo}}</span>
+			<span class="rf-estado rf-estado-{{e.estado}}"><i class="{{estadoInfo.icone}}" aria-hidden="true"></i> {{estadoInfo.rotulo}}</span>
 		</div>
 		<div class="rf-cabeca-acoes">
-			{{#if anterior}}<button type="button" data-action="desafio" data-etapa="{{anterior}}" data-tooltip="Etapa anterior"><i class="fa-solid fa-angle-left"></i></button>{{/if}}
-			{{#if proxima}}<button type="button" data-action="desafio" data-etapa="{{proxima}}" data-tooltip="Próxima etapa"><i class="fa-solid fa-angle-right"></i></button>{{/if}}
-			{{#if gm}}<button type="button" data-action="mostrar" data-tooltip="Abrir na tela dos jogadores"><i class="fa-solid fa-tower-broadcast"></i></button>{{/if}}
+			{{#if anterior}}<button type="button" data-action="desafio" data-etapa="{{anterior}}" data-tooltip="Etapa anterior" aria-label="Etapa anterior"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>{{/if}}
+			{{#if proxima}}<button type="button" data-action="desafio" data-etapa="{{proxima}}" data-tooltip="Próxima etapa" aria-label="Próxima etapa"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>{{/if}}
+			{{#if gm}}<button type="button" data-action="mostrar" data-tooltip="Abrir na tela dos jogadores" aria-label="Abrir na tela dos jogadores"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></button>{{/if}}
 		</div>
 	</header>
 
@@ -28,7 +28,7 @@
 
 	{{#if rolagens.length}}
 	<section class="rf-rolagens">
-		<h2><i class="fa-solid fa-dice-d10"></i> Rolagens</h2>
+		<h2><i class="fa-solid fa-dice-d10" aria-hidden="true"></i> Rolagens</h2>
 		<label class="rf-quem">
 			<span>Quem rola</span>
 			{{#if temAtor}}
@@ -42,19 +42,19 @@
 		{{#each rolagens}}
 		<article class="rf-rolagem">
 			<button type="button" class="rf-rolar" data-action="rolar" data-rolagem="{{id}}" {{#unless @root.temAtor}}disabled{{/unless}}>
-				<i class="fa-solid fa-dice-d10"></i>
+				<i class="fa-solid fa-dice-d10" aria-hidden="true"></i>
 				<span><b>{{rotulo}}</b><small>{{descricao}}</small></span>
 			</button>
 			<div class="rf-rolagem-info">
-				{{#if conclui}}<span class="rf-etiqueta"><i class="fa-solid fa-flag-checkered"></i> Passar conclui a etapa</span>{{/if}}
-				{{#if acumulaTexto}}<span class="rf-etiqueta"><i class="fa-solid fa-layer-group"></i> {{acumulaTexto}}</span>{{/if}}
-				{{#if efeitoSucesso}}<span class="rf-etiqueta bom"><i class="fa-solid fa-arrow-trend-down"></i> Sucesso: {{efeitoSucesso}}</span>{{/if}}
-				{{#if efeitoFalha}}<span class="rf-etiqueta ruim"><i class="fa-solid fa-arrow-trend-up"></i> Falha: {{efeitoFalha}}</span>{{/if}}
+				{{#if conclui}}<span class="rf-etiqueta"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Passar conclui a etapa</span>{{/if}}
+				{{#if acumulaTexto}}<span class="rf-etiqueta"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {{acumulaTexto}}</span>{{/if}}
+				{{#if efeitoSucesso}}<span class="rf-etiqueta bom"><i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i> Sucesso: {{efeitoSucesso}}</span>{{/if}}
+				{{#if efeitoFalha}}<span class="rf-etiqueta ruim"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> Falha: {{efeitoFalha}}</span>{{/if}}
 			</div>
 			{{#if notaHtml}}<div class="rf-texto rf-rolagem-nota">{{{notaHtml}}}</div>{{/if}}
 			{{#if faixas.length}}
-			<table class="rf-faixas">
-				<thead><tr><th>Sucessos</th><th>O que acontece</th></tr></thead>
+			<table class="rf-faixas"><caption class="rf-sr">Faixas de resultado de {{rotulo}}</caption>
+				<thead><tr><th scope="col">Sucessos</th><th scope="col">O que acontece</th></tr></thead>
 				<tbody>{{#each faixas}}<tr><td>{{intervalo}}</td><td>{{texto}}</td></tr>{{/each}}</tbody>
 			</table>
 			{{/if}}
@@ -69,22 +69,22 @@
 	<section class="rf-contadores-mini">
 		{{#each contadores}}
 		<span class="rf-contador-mini">{{nome}} <b>{{valor}}</b>/{{max}}
-			<button type="button" data-action="contador" data-contador="{{id}}" data-delta="-1"><i class="fa-solid fa-minus"></i></button>
-			<button type="button" data-action="contador" data-contador="{{id}}" data-delta="1"><i class="fa-solid fa-plus"></i></button>
+			<button type="button" data-action="contador" data-contador="{{id}}" data-delta="-1" aria-label="Baixar {{nome}}"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+			<button type="button" data-action="contador" data-contador="{{id}}" data-delta="1" aria-label="Subir {{nome}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
 		</span>
 		{{/each}}
 	</section>
 	{{/if}}
-	<nav class="rf-estados">
-		<button type="button" data-action="marcar" data-estado="sucesso" class="{{#if (eq e.estado 'sucesso')}}ativo{{/if}}"><i class="fa-solid fa-circle-check"></i> Superada</button>
-		<button type="button" data-action="marcar" data-estado="falha" class="{{#if (eq e.estado 'falha')}}ativo{{/if}}"><i class="fa-solid fa-circle-xmark"></i> Falhou</button>
-		<button type="button" data-action="zerar"><i class="fa-solid fa-rotate-left"></i> Recomeçar</button>
+	<nav class="rf-estados" aria-label="Estado da etapa">
+		<button type="button" data-action="marcar" data-estado="sucesso" class="{{#if (eq e.estado 'sucesso')}}ativo{{/if}}" aria-pressed="{{#if (eq e.estado 'sucesso')}}true{{else}}false{{/if}}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Superada</button>
+		<button type="button" data-action="marcar" data-estado="falha" class="{{#if (eq e.estado 'falha')}}ativo{{/if}}" aria-pressed="{{#if (eq e.estado 'falha')}}true{{else}}false{{/if}}"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Falhou</button>
+		<button type="button" data-action="zerar"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Recomeçar</button>
 	</nav>
 	{{/if}}
 
 	{{#if historico.length}}
-	<section class="rf-historico">
-		<h2><i class="fa-solid fa-clock-rotate-left"></i> Já rolado</h2>
+	<section class="rf-historico" aria-live="polite">
+		<h2><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Já rolado</h2>
 		<ul>
 			{{#each historico}}
 			<li class="{{#if alvo}}{{#if passou}}passou{{else}}falhou{{/if}}{{/if}}">

@@ -4,12 +4,12 @@
 	{{else}}
 	<p class="rf-dica">O desafio em JSON. Campos: <code>titulo</code>, <code>local</code>, <code>resumo</code>, <code>venceQuando</code>, <code>participantes</code>, <code>perigos</code>, <code>contadores</code>, <code>etapas</code> (com <code>rolagens</code>), <code>niveis</code> e <code>notas</code>. O README do módulo explica cada um.</p>
 	{{/if}}
-	<textarea name="json" spellcheck="false">{{json}}</textarea>
+	<textarea name="json" spellcheck="false" aria-label="JSON dos desafios">{{json}}</textarea>
 	<footer class="rf-editor-rodape">
 		{{#if importar}}
-		<button type="button" data-action="arquivo"><i class="fa-solid fa-folder-open"></i> Abrir arquivo</button>
+		<button type="button" data-action="arquivo"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Abrir arquivo</button>
 		<label class="rf-check"><input type="checkbox" name="substituir"> Substituir todos os desafios</label>
 		{{/if}}
-		<button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{#if importar}}Importar{{else}}Salvar{{/if}}</button>
+		<button type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> {{#if importar}}Importar{{else}}Salvar{{/if}}</button>
 	</footer>
 </div>

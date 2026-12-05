@@ -24,8 +24,8 @@ export class EtapaApp extends HandlebarsApplicationMixin(ApplicationV2) {
 			app = new this({ desafioId, etapaId });
 			this.janelas.set(chave, app);
 		}
+		if (app.rendered) app.bringToFront();
 		app.render({ force: true });
-		app.bringToFront?.();
 		return app;
 	}
 

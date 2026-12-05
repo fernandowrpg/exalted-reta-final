@@ -32,6 +32,8 @@ export function categoriaDoAtor(actor) {
 		if (pastas.some((p) => alvo.includes(p))) return cat.chave;
 	}
 	if (game.users.some((u) => !u.isGM && u.character?.id === actor.id)) return "semideus";
+	/* NPCs vindos do Essence Antagonist Forge ficam em pastas por local; são inimigos, salvo os de pastas de aliados. */
+	if (actor.type === "npc" && actor.flags?.["essence-antagonist-forge"] && !pastas.some((p) => /aliad/i.test(p))) return "inimigo";
 	return null;
 }
 
