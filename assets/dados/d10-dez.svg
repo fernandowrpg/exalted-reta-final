@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+	<!-- Face 10 (sucesso duplo): selo de cera com o 10 em osso. -->
+	<circle cx="128" cy="128" r="92" fill="#a3281a" stroke="#efe6d6" stroke-width="10"/>
+	<circle cx="128" cy="128" r="74" fill="none" stroke="#efe6d6" stroke-width="3" stroke-dasharray="6 8"/>
+	<text x="128" y="160" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="bold" fill="#efe6d6">10</text>
+</svg>

@@ -8,6 +8,9 @@ import { PainelDesafiosApp } from "./apps/painel-desafios.mjs";
 import { DesafioApp } from "./apps/desafio.mjs";
 import { EtapaApp } from "./apps/etapa.mjs";
 import { EditorDesafioApp } from "./apps/editor.mjs";
+import { registrarDados } from "./dados.mjs";
+
+registrarDados();
 
 const atualizarCirculo = foundry.utils.debounce(() => {
 	PainelCirculoApp.sincronizar();
