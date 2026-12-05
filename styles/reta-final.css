@@ -369,6 +369,19 @@
 	grid-template-columns: auto 1fr auto;
 }
 
+/* Barras direto sobre o papel das janelas usam tinta escura. */
+.reta-final .rf-janela-rolagem > .rf-barra .rf-barra-rotulo {
+	color: var(--rf-tinta-suave);
+}
+
+.reta-final .rf-janela-rolagem > .rf-barra .rf-barra-valor {
+	color: var(--rf-tinta);
+}
+
+.reta-final .rf-janela-rolagem > .rf-barra .rf-barra-trilho {
+	border-color: var(--rf-tinta-suave);
+}
+
 /* Contadores têm nomes longos: nome e valor em cima, trilho embaixo. */
 .reta-final .rf-barra-contador {
 	grid-template-columns: 1fr auto;
