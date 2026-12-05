@@ -1,0 +1,138 @@
+/*
+ * Tema Kult: a interface inteira do Foundry em vazio, tinta, osso, sangue e ferrugem.
+ * Troca a paleta-base do Foundry 13 (as variáveis definidas em body), então vale para a barra lateral,
+ * o chat, as janelas e as fichas que usam as cores do núcleo. Ligado por usuário em Configurações.
+ */
+body.reta-final-kult {
+	--color-warm-1: #c9a467;
+	--color-warm-2: #a3281a;
+	--color-warm-3: #5b1f12;
+	--color-cool-3: #4a3f37;
+	--color-cool-4: #2a211c;
+	--color-cool-5: #0b0908;
+	--color-cool-5-25: rgba(11, 9, 8, 0.25);
+	--color-cool-5-50: rgba(11, 9, 8, 0.5);
+	--color-cool-5-75: rgba(11, 9, 8, 0.75);
+	--color-cool-5-90: rgba(15, 12, 10, 0.94);
+	--color-light-1: #f6efe2;
+	--color-light-2: #efe6d6;
+	--color-light-3: #e0d2bc;
+	--color-light-4: #c9b9a2;
+	--color-light-5: #9c8c78;
+	--color-light-6: #6f6052;
+	--font-sans: "Crimson Pro", "Iowan Old Style", Georgia, serif;
+	--font-serif: "IM Fell English", Georgia, serif;
+	--font-body: var(--font-sans);
+	--font-blockquote: "IM Fell English", Georgia, serif;
+	--font-h1: "IM Fell English SC", Georgia, serif;
+	--font-h2: "IM Fell English SC", Georgia, serif;
+	--font-h3: "IM Fell English", Georgia, serif;
+	--font-h4: "IM Fell English SC", Georgia, serif;
+	--font-h5: "IM Fell English", Georgia, serif;
+	--font-h6: "Oswald", "Arial Narrow", sans-serif;
+}
+
+/* Textura de papel queimado nas superfícies grandes. */
+body.reta-final-kult #sidebar,
+body.reta-final-kult #chat-notifications .chat-message,
+body.reta-final-kult .application:not(.reta-final):not(.dice-roller):not(.exaltedessence) {
+	background-image: var(--rf-ruido);
+}
+
+/* Janelas: cabeçalho de tinta com filete de sangue. */
+body.reta-final-kult .application:not(.reta-final) > .window-header {
+	background: linear-gradient(90deg, #0b0908, #2a211c);
+	border-bottom: 2px solid #a3281a;
+	font-family: "IM Fell English SC", Georgia, serif;
+	letter-spacing: 0.03em;
+}
+
+body.reta-final-kult .application {
+	border-color: #7a2e1c;
+}
+
+/* Barra lateral e abas. */
+body.reta-final-kult #sidebar-tabs {
+	--sidebar-tab-active-color: #a3281a;
+}
+
+body.reta-final-kult #sidebar-tabs > menu button.active,
+body.reta-final-kult #sidebar-tabs [aria-pressed="true"] {
+	color: #efe6d6;
+	text-shadow: 0 0 8px #a3281a;
+	border-color: #a3281a;
+}
+
+body.reta-final-kult .directory .directory-header,
+body.reta-final-kult .directory-list .folder > header {
+	font-family: "IM Fell English SC", Georgia, serif;
+}
+
+body.reta-final-kult .directory-list .folder > header {
+	background: linear-gradient(90deg, rgba(91, 31, 18, 0.85), rgba(42, 33, 28, 0.85));
+	border-bottom: 1px solid #7a2e1c;
+	letter-spacing: 0.04em;
+}
+
+/* Chat: mensagens como recortes de jornal velho. */
+body.reta-final-kult .chat-message {
+	border-color: #3a2c24;
+	background-color: rgba(29, 23, 20, 0.92);
+}
+
+body.reta-final-kult .chat-message .message-header .message-sender {
+	font-family: "IM Fell English SC", Georgia, serif;
+	color: #efe6d6;
+}
+
+body.reta-final-kult .chat-message.whisper {
+	border-left: 3px solid #7a2e1c;
+}
+
+/* Controles, navegação de cenas, jogadores e hotbar. */
+body.reta-final-kult #scene-navigation .scene,
+body.reta-final-kult #players,
+body.reta-final-kult #hotbar .slot {
+	border-color: #3a2c24;
+}
+
+body.reta-final-kult #scene-navigation .scene.view,
+body.reta-final-kult #scene-navigation .scene.active {
+	border-color: #a3281a;
+	box-shadow: 0 0 8px rgba(163, 40, 26, 0.6);
+}
+
+body.reta-final-kult #scene-controls button.active,
+body.reta-final-kult #scene-controls [aria-pressed="true"] {
+	--control-active-border-color: #a3281a;
+	box-shadow: 0 0 8px rgba(163, 40, 26, 0.55);
+}
+
+/* Botões do núcleo. */
+body.reta-final-kult button:not(.reta-final button):hover:not([disabled]) {
+	box-shadow: 0 0 6px rgba(163, 40, 26, 0.5);
+}
+
+/* Barra de rolagem fina, cor de ferrugem. */
+body.reta-final-kult * {
+	scrollbar-color: #7a2e1c transparent;
+}
+
+/* Tooltips em tinta e osso. */
+body.reta-final-kult #tooltip,
+body.reta-final-kult .locked-tooltip {
+	background: #1d1714;
+	color: #efe6d6;
+	border: 1px solid #7a2e1c;
+	font-family: "Crimson Pro", Georgia, serif;
+}
+
+/* Pausa: o sangue no lugar do dourado. */
+body.reta-final-kult #pause > img {
+	filter: hue-rotate(-30deg) saturate(1.4) brightness(0.8);
+}
+
+body.reta-final-kult #pause figcaption {
+	font-family: "IM Fell English SC", Georgia, serif;
+	color: #efe6d6;
+}

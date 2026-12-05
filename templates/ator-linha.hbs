@@ -1,0 +1,29 @@
+{{#if faltando}}
+<li class="rf-ator-linha faltando"><i class="fa-solid fa-user-slash"></i> <span>{{nome}}</span> <small>não encontrado no mundo</small></li>
+{{else}}
+<li class="rf-ator-linha" data-actor="{{id}}">
+	<img src="{{img}}" alt="" {{#if podeVer}}data-action="ficha" data-tooltip="Abrir a ficha"{{/if}}>
+	<div class="rf-ator-corpo">
+		<div class="rf-painel-linha">
+			<span class="rf-painel-nome">{{nome}}</span>
+			{{#if dono}}
+				{{#if pools.length}}
+					{{#each pools}}<a class="rf-painel-botao rf-pool" data-action="rolarPerigo" data-pool="{{chave}}" data-tooltip="Rolar a pool {{chave}} ({{valor}}): {{acoes}}">{{valor}}</a>{{/each}}
+				{{else}}
+					<a class="rf-painel-botao" data-action="rolarPerigo" data-tooltip="Abrir o rolador"><i class="fa-solid fa-dice-d10"></i></a>
+				{{/if}}
+			{{/if}}
+		</div>
+		{{#each barras}}
+		<div class="rf-barra rf-barra-{{tipo}} faixa-{{faixa}}" data-tooltip="{{dica}}">
+			<span class="rf-barra-rotulo">{{rotulo}}</span>
+			<span class="rf-barra-trilho"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
+			<span class="rf-barra-valor">{{texto}}</span>
+		</div>
+		{{/each}}
+		{{#if grupo}}<div class="rf-painel-sub">{{grupo}}</div>{{/if}}
+		{{#if dados.length}}<div class="rf-dados">{{#each dados}}<span class="rf-dado {{classe}}" data-tooltip="{{dica}}"><small>{{rotulo}}</small> {{valor}}</span>{{/each}}</div>{{/if}}
+		{{#if nota}}<div class="rf-ator-nota">{{nota}}</div>{{/if}}
+	</div>
+</li>
+{{/if}}

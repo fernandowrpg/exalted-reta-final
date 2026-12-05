@@ -1,0 +1,56 @@
+{
+	"RETAFINAL": {
+		"Ascender": "Ascender",
+		"ConfirmarAscender": "<strong>{nome}</strong> deixa a aba dos semideuses e passa para a dos <strong>ascendidos</strong>. Um anúncio vai para o chat. Confirmar?",
+		"Apagar": "Apagar desafio",
+		"ConfirmarApagar": "Apagar <strong>{titulo}</strong>, com as etapas e o histórico de rolagens? Exporte antes se quiser guardar.",
+		"Vazio": {
+			"semideus": "Nenhum semideus. Coloque as fichas na pasta configurada ou marque pelo menu do diretório de atores.",
+			"ascendido": "Ninguém ascendeu ainda.",
+			"inimigo": "Nenhum inimigo à vista."
+		},
+		"Aviso": {
+			"SemMestre": "Nenhum mestre conectado: a rolagem não foi registrada no desafio.",
+			"SemAtor": "Escolha quem rola: selecione um token ou um ator na lista.",
+			"SemPermissao": "Você não controla {nome}.",
+			"SemRolador": "O rolador do sistema Exalted Essence não está disponível.",
+			"Mostrado": "{titulo} aberto na tela dos jogadores.",
+			"JsonInvalido": "JSON inválido: {erro}",
+			"Salvo": "Desafio salvo: {titulo}.",
+			"Importados": "{n} desafio(s) importado(s)."
+		},
+		"Config": {
+			"temaKult": {
+				"Nome": "Tema Kult",
+				"Dica": "Pinta a interface do Foundry em osso, sangue e ferrugem, com as fontes do roteiro de KULT. Vale só para você."
+			},
+			"pastasSemideuses": {
+				"Nome": "Pastas dos semideuses",
+				"Dica": "Nomes de pastas de atores, separados por vírgula. Personagens dos jogadores também entram, mesmo fora delas."
+			},
+			"pastasAscendidos": {
+				"Nome": "Pastas dos ascendidos",
+				"Dica": "Nomes de pastas de atores, separados por vírgula."
+			},
+			"pastasInimigos": {
+				"Nome": "Pastas dos possíveis inimigos",
+				"Dica": "Nomes de pastas de atores, separados por vírgula. Subpastas contam."
+			},
+			"inimigosJogadores": {
+				"Nome": "Inimigos para os jogadores",
+				"Dica": "O que os jogadores veem na aba Inimigos. Eles nunca veem os números, só o estado da vida.",
+				"Nenhum": "Nada (a aba some)",
+				"Revelados": "Só os que o mestre revelar (olho no painel)",
+				"Todos": "Todos"
+			},
+			"painelCirculo": {
+				"Nome": "Painel do Círculo",
+				"Dica": "Mostra o painel flutuante com semideuses, ascendidos e inimigos."
+			},
+			"painelDesafios": {
+				"Nome": "Painel da Reta Final",
+				"Dica": "Mostra o painel flutuante com os desafios."
+			}
+		}
+	}
+}

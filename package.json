@@ -1,0 +1,19 @@
+{
+	"name": "exalted-reta-final",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Exalted: Reta Final: painel do Círculo, desafios de cena com rolagens do sistema e tema Kult (Foundry VTT, Exalted Essence).",
+	"type": "module",
+	"license": "MIT",
+	"foundry": {
+		"github": "fernandowrpg/exalted-reta-final"
+	},
+	"scripts": {
+		"check": "node tools/check.mjs",
+		"build:release": "node tools/build-release.mjs",
+		"build": "npm run check && npm run build:release"
+	},
+	"devDependencies": {
+		"adm-zip": "^0.5.16"
+	}
+}

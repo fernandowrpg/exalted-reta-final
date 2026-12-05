@@ -1,0 +1,62 @@
+<div class="rf-painel-conteudo">
+	<header class="rf-painel-topo" data-tooltip="Arraste para mover; clique duplo para voltar à posição padrão">
+		<i class="fa-solid fa-circle-nodes"></i>
+		<strong>O Círculo</strong>
+		<span class="rf-painel-acoes">
+			<a data-action="desafios" data-tooltip="Desafios da reta final"><i class="fa-solid fa-scroll"></i></a>
+			{{#unless minimizado}}<a data-action="recolher" data-tooltip="{{#if recolhido}}Mostrar detalhes{{else}}Mostrar só as barras{{/if}}"><i class="fa-solid {{#if recolhido}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></a>{{/unless}}
+			<a data-action="minimizar" data-tooltip="{{#if minimizado}}Mostrar o painel{{else}}Minimizar o painel{{/if}}"><i class="fa-solid {{#if minimizado}}fa-window-maximize{{else}}fa-window-minimize{{/if}}"></i></a>
+		</span>
+	</header>
+	<nav class="rf-abas">
+		{{#each abas}}
+		<a class="rf-aba {{#if ativa}}ativa{{/if}} rf-aba-{{chave}}" data-action="aba" data-aba="{{chave}}" data-tooltip="{{rotulo}}">
+			<i class="{{icone}}"></i> <span>{{rotulo}}</span> <sup>{{total}}</sup>
+		</a>
+		{{/each}}
+	</nav>
+	<ul class="rf-painel-lista">
+		{{#each atores}}
+		<li class="rf-painel-item rf-ator {{#if emCombate}}em-combate{{/if}} {{#if ../inimigos}}inimigo{{/if}}" data-actor="{{id}}">
+			<span class="rf-painel-foto">
+				<img class="rf-painel-retrato" src="{{img}}" alt="" {{#if podeVer}}data-action="abrirFicha" data-tooltip="Abrir a ficha de {{nome}}"{{/if}}>
+				{{#if emCombate}}<span class="rf-selo-combate" data-tooltip="No combate"><i class="fa-solid fa-swords"></i></span>{{/if}}
+			</span>
+			<div class="rf-painel-corpo">
+				<div class="rf-painel-linha">
+					<a class="rf-painel-nome" data-action="focar" data-tooltip="Centralizar no token">{{nome}}</a>
+					{{#if dono}}<a class="rf-painel-botao" data-action="rolar" data-tooltip="Abrir o rolador do sistema"><i class="fa-solid fa-dice-d10"></i></a>{{/if}}
+					{{#if @root.gm}}
+						{{#if @root.semideuses}}<a class="rf-painel-botao" data-action="ascender" data-tooltip="Ascender: mover para Ascendidos"><i class="fa-solid fa-crown"></i></a>{{/if}}
+						{{#if @root.inimigos}}<a class="rf-painel-botao {{#if revelado}}ligado{{/if}}" data-action="revelar" data-tooltip="{{#if revelado}}Revelado aos jogadores: clique para esconder{{else}}Escondido dos jogadores: clique para revelar{{/if}}"><i class="fa-solid {{#if revelado}}fa-eye{{else}}fa-eye-slash{{/if}}"></i></a>{{/if}}
+					{{/if}}
+				</div>
+				{{#each barras}}
+				<div class="rf-barra rf-barra-{{tipo}} faixa-{{faixa}}" data-tooltip="{{dica}}">
+					<span class="rf-barra-rotulo">{{rotulo}}</span>
+					<span class="rf-barra-trilho"><span class="rf-barra-nivel" style="width: {{pct}}%"></span></span>
+					<span class="rf-barra-valor">{{texto}}</span>
+				</div>
+				{{/each}}
+				<div class="rf-painel-detalhe">
+					{{#if casta}}<div class="rf-painel-sub">{{casta}}{{#if jogador}} · <span class="{{#if online}}online{{/if}}"><i class="fa-solid fa-circle-user"></i> {{jogador}}</span>{{/if}}</div>
+					{{else}}{{#if jogador}}<div class="rf-painel-sub"><span class="{{#if online}}online{{/if}}"><i class="fa-solid fa-circle-user"></i> {{jogador}}</span></div>{{/if}}{{/if}}
+					{{#if grupo}}<div class="rf-painel-sub">{{grupo}}</div>{{/if}}
+					{{#if dados.length}}
+					<div class="rf-dados">
+						{{#each dados}}<span class="rf-dado {{classe}}" data-tooltip="{{dica}}"><small>{{rotulo}}</small> {{valor}}</span>{{/each}}
+					</div>
+					{{/if}}
+					{{#if pools.length}}
+					<div class="rf-dados rf-pools">
+						{{#each pools}}<span class="rf-dado" data-tooltip="{{acoes}}"><small>{{chave}}</small> {{valor}}</span>{{/each}}
+					</div>
+					{{/if}}
+				</div>
+			</div>
+		</li>
+		{{else}}
+		<li class="rf-painel-vazio">{{vazio}}</li>
+		{{/each}}
+	</ul>
+</div>

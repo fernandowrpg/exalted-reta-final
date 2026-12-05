@@ -1,0 +1,54 @@
+{
+	"id": "exalted-reta-final",
+	"title": "Exalted: Reta Final",
+	"description": "Para a reta final de uma campanha de Exalted: Essence. Painel do Círculo com os semideuses atuais, os ascendidos e os possíveis inimigos; desafios de cena com etapas em janelas próprias, contadores e rolagens ligadas ao rolador do sistema; importação de perigos do Essence Antagonist Forge; e o tema Kult, em osso, sangue e ferrugem.",
+	"version": "0.1.0",
+	"authors": [
+		{
+			"name": "fernandowrpg"
+		}
+	],
+	"compatibility": {
+		"minimum": "13",
+		"verified": "13.351",
+		"maximum": "13"
+	},
+	"relationships": {
+		"systems": [
+			{
+				"id": "exaltedessence",
+				"type": "system",
+				"compatibility": {
+					"minimum": "2.0.11",
+					"verified": "2.0.11"
+				}
+			}
+		]
+	},
+	"esmodules": [
+		"module/main.mjs"
+	],
+	"socket": true,
+	"styles": [
+		"styles/reta-final.css",
+		"styles/tema-kult.css"
+	],
+	"languages": [
+		{
+			"lang": "pt-BR",
+			"name": "Português (Brasil)",
+			"path": "lang/pt-BR.json"
+		},
+		{
+			"lang": "en",
+			"name": "English",
+			"path": "lang/pt-BR.json"
+		}
+	],
+	"url": "https://github.com/fernandowrpg/exalted-reta-final",
+	"manifest": "https://github.com/fernandowrpg/exalted-reta-final/releases/latest/download/module.json",
+	"download": "https://github.com/fernandowrpg/exalted-reta-final/releases/download/v0.1.0/module.zip",
+	"bugs": "https://github.com/fernandowrpg/exalted-reta-final/issues",
+	"readme": "https://github.com/fernandowrpg/exalted-reta-final/blob/main/README.md",
+	"changelog": "https://github.com/fernandowrpg/exalted-reta-final/blob/main/CHANGELOG.md"
+}
