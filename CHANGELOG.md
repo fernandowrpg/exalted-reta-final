@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Dados do Dice So Nice no tema Kult: sistema "Reta Final (Kult)" e conjunto de cores com d10 preto, aresta e filete cor de sangue e números em osso na fonte IM Fell English SC. Fica como padrão para quem não escolheu outro dado nas configurações do Dice So Nice.
+
 ## 0.1.2
 
 - O título das janelas de desafio e de etapa aparece de novo. O tema claro do núcleo o deixava quase preto.
